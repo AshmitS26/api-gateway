@@ -1,0 +1,64 @@
+{
+  "health_interval": 2,
+  "health_timeout": 1,
+  "routes": [
+    {
+      "name": "users",
+      "prefix": "/api/users",
+      "upstreams": [
+        "http://127.0.0.1:8101",
+        "http://127.0.0.1:8102"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "algorithm": "round_robin",
+      "capacity": 500,
+      "refill_rate": 500,
+      "cache_ttl": 0,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    },
+    {
+      "name": "products",
+      "prefix": "/api/products",
+      "upstreams": [
+        "http://127.0.0.1:8103",
+        "http://127.0.0.1:8104"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "algorithm": "round_robin",
+      "capacity": 500,
+      "refill_rate": 500,
+      "cache_ttl": 30,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    },
+    {
+      "name": "orders",
+      "prefix": "/api/orders",
+      "upstreams": [
+        "http://127.0.0.1:8105",
+        "http://127.0.0.1:8106"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "algorithm": "least_connections",
+      "capacity": 20,
+      "refill_rate": 2,
+      "cache_ttl": 0,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    }
+  ]
+}

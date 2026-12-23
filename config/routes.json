@@ -1,0 +1,64 @@
+{
+  "health_interval": 2,
+  "health_timeout": 1,
+  "routes": [
+    {
+      "name": "users",
+      "prefix": "/api/users",
+      "upstreams": [
+        "http://users-1:8000",
+        "http://users-2:8000"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "algorithm": "round_robin",
+      "capacity": 500,
+      "refill_rate": 500,
+      "cache_ttl": 0,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    },
+    {
+      "name": "products",
+      "prefix": "/api/products",
+      "upstreams": [
+        "http://products-1:8000",
+        "http://products-2:8000"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "algorithm": "round_robin",
+      "capacity": 500,
+      "refill_rate": 500,
+      "cache_ttl": 30,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    },
+    {
+      "name": "orders",
+      "prefix": "/api/orders",
+      "upstreams": [
+        "http://orders-1:8000",
+        "http://orders-2:8000"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "algorithm": "least_connections",
+      "capacity": 20,
+      "refill_rate": 2,
+      "cache_ttl": 0,
+      "timeout": 3,
+      "failure_threshold": 3,
+      "recovery_timeout": 5,
+      "health_path": "/health"
+    }
+  ]
+}

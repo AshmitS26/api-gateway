@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Switchyard · Gateway overview</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+  <script src="/dashboard/script.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Switchyard</a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview" aria-current="location"><b>◫</b>Overview</a>
+      <a href="#traffic"><b>∿</b>Live traffic</a>
+      <a href="#topology"><b>⑂</b>Service topology</a>
+      <a href="#balancer"><b>⇄</b>Load balancer</a>
+      <a href="#circuits"><b>⏦</b>Circuit breakers</a>
+      <a href="#explorer"><b>≡</b>Request explorer</a>
+      <a href="#tester"><b>›_</b>API tester</a>
+    </nav>
+    <div class="aside-foot"><span class="mark small" aria-hidden="true"><i></i><i></i><i></i></span>Gateway console</div>
+  </aside>
+  <main>
+    <header><div>Workspace <span>/</span> Gateway</div><span id="connection" class="pill" role="status">Connecting</span></header>
+    <section id="overview" class="intro">
+      <div><div class="eyebrow">API GATEWAY</div><h1>Gateway overview</h1></div>
+      <a class="action" href="#tester">Open API tester <span>↗</span></a>
+    </section>
+    <div class="overview" id="cards" aria-label="Overview metrics"></div>
+    <section id="traffic">
+      <div class="section-title"><h2>Live traffic</h2><span id="sample-age">Waiting for samples</span></div>
+      <div class="chart-grid">
+        <article class="panel chart"><div class="chart-heading"><h3>Request throughput</h3><span class="legend">req/s</span></div><strong id="rate-value">—</strong><canvas id="rate" aria-label="Request throughput over recent polls" role="img"></canvas><small>60-second rolling rate</small></article>
+        <article class="panel chart"><div class="chart-heading"><h3>P95 latency</h3><span class="legend amber">ms</span></div><strong id="latency-value">—</strong><canvas id="latency" aria-label="P95 latency over recent polls" role="img"></canvas><small>Recent request samples</small></article>
+      </div>
+      <article class="panel strip"><h3>HTTP status distribution</h3><div id="statuses" class="chips">Waiting for traffic</div></article>
+    </section>
+    <section id="topology"><div class="section-title"><h2>Service topology</h2></div><div class="panel topology"><div class="flow"><span>Client</span><i>→</i><strong>API Gateway</strong><i>↔</i><span id="redis">Redis · unknown</span></div><div id="services" class="service-grid"></div></div></section>
+    <section id="balancer"><div class="section-title"><h2>Load balancer</h2></div><div class="panel scroll"><table><thead><tr><th>Service</th><th>Strategy</th><th>Replica</th><th>Forwarded</th><th>Share</th><th>Active requests</th></tr></thead><tbody id="balance-rows"></tbody></table></div></section>
+    <section id="circuits"><div class="section-title"><h2>Circuit breakers</h2></div><div class="panel scroll"><table><thead><tr><th>Replica</th><th>Circuit state</th><th>Failures</th><th>Health</th></tr></thead><tbody id="circuit-rows"></tbody></table></div></section>
+    <section id="explorer"><div class="section-title"><h2>Request explorer</h2><span>Latest 100 requests</span></div><div class="panel scroll history"><table><thead><tr><th>Time</th><th>Method</th><th>Path</th><th>Status</th><th>Latency</th><th>Cache</th><th>Upstream</th></tr></thead><tbody id="request-rows"></tbody></table></div></section>
+    <section id="tester"><div class="section-title"><h2>Interactive API tester</h2></div>
+      <form id="test-form" class="panel tester">
+        <label>Endpoint<select id="endpoint"></select></label>
+        <div id="item-option" hidden><label>Item ID<input id="item-id" type="number" min="1" value="1"></label></div>
+        <div id="filters" class="fields"><label>Category<input id="category" placeholder="electronics"></label><label>Search<input id="search" placeholder="keyboard"></label></div>
+        <div id="order-option" hidden><label>Order body<textarea id="order-body" rows="3">{"product_id": 1, "quantity": 2}</textarea></label></div>
+        <button type="submit" class="action">Send request <span>→</span></button>
+        <output id="test-info" aria-live="polite">Ready to send</output><pre id="test-result" hidden></pre>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+x-mock: &mock
+  build: .
+  command: ["python", "-m", "uvicorn", "services.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 10
+  users-1:
+    <<: *mock
+    environment:
+      SERVICE_NAME: users
+      INSTANCE_ID: users-1
+      DEMO_DELAY_MS: "${DEMO_DELAY_MS:-30}"
+    ports:
+      - "127.0.0.1:8101:8000"
+  users-2:
+    <<: *mock
+    environment:
+      SERVICE_NAME: users
+      INSTANCE_ID: users-2
+      DEMO_DELAY_MS: "${DEMO_DELAY_MS:-30}"
+    ports:
+      - "127.0.0.1:8102:8000"
+  products-1:
+    <<: *mock
+    environment:
+      SERVICE_NAME: products
+      INSTANCE_ID: products-1
+      DEMO_DELAY_MS: "${DEMO_DELAY_MS:-30}"
+    ports:
+      - "127.0.0.1:8103:8000"
+  products-2:
+    <<: *mock
+    environment:
+      SERVICE_NAME: products
+      INSTANCE_ID: products-2
+      DEMO_DELAY_MS: "${DEMO_DELAY_MS:-30}"
+    ports:
+      - "127.0.0.1:8104:8000"
+  orders-1:
+    <<: *mock
+    environment:
+      SERVICE_NAME: orders
+      INSTANCE_ID: orders-1
+      DEMO_DELAY_MS: "${DEMO_DELAY_MS:-30}"
+    ports:
+      - "127.0.0.1:8105:8000"
+  orders-2:
+    <<: *mock
+    environment:
+      SERVICE_NAME: orders
+      INSTANCE_ID: orders-2
+      DEMO_DELAY_MS: "${SLOW_DELAY_MS:-90}"
+    ports:
+      - "127.0.0.1:8106:8000"
+  gateway:
+    build: .
+    environment:
+      GATEWAY_CONFIG: /app/config/routes.json
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      users-1:
+        condition: service_started
+      users-2:
+        condition: service_started
+      products-1:
+        condition: service_started
+      products-2:
+        condition: service_started
+      orders-1:
+        condition: service_started
+      orders-2:
+        condition: service_started

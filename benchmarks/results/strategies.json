@@ -1,0 +1,149 @@
+{
+  "started_utc": "2026-12-23T11:43:19.076056+00:00",
+  "experiment": "distribution",
+  "base_url": "http://127.0.0.1:8000",
+  "environment": {
+    "client_platform": "Windows-10-10.0.26200-SP0",
+    "client_python": "3.11.1",
+    "client_cpu_count": 4,
+    "httpx": "0.28.1",
+    "operator_note": "Same Docker Compose orders replicas, delays 30 and 90 ms; two loopback gateways with identical orders policies except algorithm"
+  },
+  "results": {
+    "distribution": {
+      "same_route_comparison": true,
+      "runs": [
+        {
+          "algorithm": "least_connections",
+          "run": {
+            "path": "/api/orders",
+            "request_limit": 20,
+            "concurrency": 5,
+            "duration_limit_s": null,
+            "request_cache_bypass": true,
+            "attempts": 20,
+            "completed_http": 20,
+            "success_2xx": 20,
+            "http_failure": 0,
+            "http_429": 0,
+            "transport_errors": {},
+            "statuses": {
+              "200": 20
+            },
+            "elapsed_seconds": 0.40513689999897906,
+            "completed_http_rps": 49.36602911275275,
+            "avg_ms": 91.3029600002119,
+            "p50_ms": 80.47590000023774,
+            "p95_ms": 148.95740000065416,
+            "p99_ms": 164.4598999992013,
+            "cache": {
+              "BYPASS": 20
+            },
+            "hit_ratio": null,
+            "forwarded_by_upstream": {
+              "http://orders-1:8000": 11,
+              "http://orders-2:8000": 9
+            }
+          }
+        },
+        {
+          "algorithm": "round_robin",
+          "run": {
+            "path": "/api/orders",
+            "request_limit": 20,
+            "concurrency": 5,
+            "duration_limit_s": null,
+            "request_cache_bypass": true,
+            "attempts": 20,
+            "completed_http": 20,
+            "success_2xx": 20,
+            "http_failure": 0,
+            "http_429": 0,
+            "transport_errors": {},
+            "statuses": {
+              "200": 20
+            },
+            "elapsed_seconds": 0.4447380000001431,
+            "completed_http_rps": 44.9702971187386,
+            "avg_ms": 96.55830000019705,
+            "p50_ms": 106.47059999973862,
+            "p95_ms": 168.34100000050967,
+            "p99_ms": 193.65420000031008,
+            "cache": {
+              "BYPASS": 20
+            },
+            "hit_ratio": null,
+            "forwarded_by_upstream": {
+              "http://orders-1:8000": 10,
+              "http://orders-2:8000": 10
+            }
+          }
+        }
+      ]
+    }
+  },
+  "gateway_configuration": {
+    "health_interval": 2,
+    "health_timeout": 1,
+    "routes": [
+      {
+        "name": "users",
+        "prefix": "/api/users",
+        "upstreams": [
+          "http://users-1:8000",
+          "http://users-2:8000"
+        ],
+        "methods": [
+          "GET"
+        ],
+        "algorithm": "round_robin",
+        "capacity": 500,
+        "refill_rate": 500,
+        "cache_ttl": 0,
+        "timeout": 3,
+        "failure_threshold": 3,
+        "recovery_timeout": 5,
+        "health_path": "/health"
+      },
+      {
+        "name": "products",
+        "prefix": "/api/products",
+        "upstreams": [
+          "http://products-1:8000",
+          "http://products-2:8000"
+        ],
+        "methods": [
+          "GET"
+        ],
+        "algorithm": "round_robin",
+        "capacity": 500,
+        "refill_rate": 500,
+        "cache_ttl": 30,
+        "timeout": 3,
+        "failure_threshold": 3,
+        "recovery_timeout": 5,
+        "health_path": "/health"
+      },
+      {
+        "name": "orders",
+        "prefix": "/api/orders",
+        "upstreams": [
+          "http://orders-1:8000",
+          "http://orders-2:8000"
+        ],
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "algorithm": "least_connections",
+        "capacity": 20,
+        "refill_rate": 2,
+        "cache_ttl": 0,
+        "timeout": 3,
+        "failure_threshold": 3,
+        "recovery_timeout": 5,
+        "health_path": "/health"
+      }
+    ]
+  }
+}
